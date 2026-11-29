@@ -1,0 +1,11 @@
+{
+  "data_kind": "synthetic_fixture",
+  "episodes": 2,
+  "frames": 6,
+  "tasks": [
+    "put the fruit in the basket",
+    "put the yellow cube in the bowl"
+  ],
+  "fps": 10,
+  "image_check": "existence and path containment only; exporter checks RGB decoding"
+}

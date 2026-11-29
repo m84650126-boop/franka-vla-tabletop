@@ -6,6 +6,8 @@ on:
 
 jobs:
   run_tests:
+    # Added 2026-11-29: upstream uses a private runner unavailable to this derivative.
+    if: github.repository == 'Physical-Intelligence/openpi'
     name: Run Tests
     runs-on: openpi-verylarge
     env:

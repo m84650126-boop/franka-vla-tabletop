@@ -1,0 +1,43 @@
+{
+  "checked_date": "2026-11-29",
+  "resources": [
+    {
+      "name": "LIBERO LeRobot",
+      "url": "https://huggingface.co/datasets/physical-intelligence/libero",
+      "format": "LeRobot v2.0",
+      "license": "CC-BY-4.0",
+      "source_episodes": 1693,
+      "source_frames": 273465,
+      "source_tasks": 40,
+      "fps": 10,
+      "local_scope": "one public episode, 214 frames, in separate public_libero_sample output"
+    },
+    {
+      "name": "LIBERO RLDS",
+      "url": "https://huggingface.co/datasets/openvla/modified_libero_rlds",
+      "format": "RLDS",
+      "license": "MIT per dataset card",
+      "local_scope": "link only"
+    },
+    {
+      "name": "Team demonstrations",
+      "url": null,
+      "reported_episodes": 135,
+      "local_scope": "not supplied"
+    },
+    {
+      "name": "Team evaluation",
+      "url": null,
+      "reported_trials": 137,
+      "reported_task_types": 14,
+      "local_scope": "not supplied"
+    },
+    {
+      "name": "Synthetic fixture",
+      "path": "data/synthetic_demo",
+      "episodes": 2,
+      "frames": 6,
+      "local_scope": "included; software test only"
+    }
+  ]
+}

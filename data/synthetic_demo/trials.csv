@@ -1,0 +1,5 @@
+trial_id,task,data_kind,suite,model,checkpoint,success,localization_success,grasp_success,placement_success,duration_s,completed_steps,total_steps
+fixture-0,yellow_cube,synthetic_fixture,fixture_suite,fixture_policy,not_trained,1,1,1,1,10,2,2
+fixture-1,yellow_cube,synthetic_fixture,fixture_suite,fixture_policy,not_trained,1,1,1,1,14,2,2
+fixture-2,yellow_cube,synthetic_fixture,fixture_suite,fixture_policy,not_trained,0,1,1,0,20,1,2
+fixture-3,yellow_cube,synthetic_fixture,fixture_suite,fixture_policy,not_trained,0,1,0,0,16,0,2

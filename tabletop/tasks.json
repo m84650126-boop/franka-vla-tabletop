@@ -1,0 +1,30 @@
+{
+  "status": "task specifications only; no custom BDDL environments or real trial evidence bundled",
+  "tasks": [
+    {
+      "id": "yellow_cube",
+      "instruction_zh": "将黄色方块放入碗中",
+      "instruction_en": "put the yellow cube in the bowl"
+    },
+    {
+      "id": "fruit_place",
+      "instruction_zh": "将水果放入篮子",
+      "instruction_en": "put the fruit in the basket"
+    },
+    {
+      "id": "ordered_objects",
+      "instruction_zh": "按顺序放置多个物体",
+      "instruction_en": "place the objects in order"
+    },
+    {
+      "id": "block_stack",
+      "instruction_zh": "将积木堆叠起来",
+      "instruction_en": "stack the blocks"
+    },
+    {
+      "id": "sort_objects",
+      "instruction_zh": "将杂物与水果分类",
+      "instruction_en": "sort miscellaneous objects and fruit"
+    }
+  ]
+}

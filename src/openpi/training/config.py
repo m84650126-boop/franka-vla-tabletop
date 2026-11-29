@@ -21,6 +21,7 @@ import openpi.policies.aloha_policy as aloha_policy
 import openpi.policies.droid_policy as droid_policy
 import openpi.policies.libero_policy as libero_policy
 import openpi.shared.download as _download
+import openpi.shared.nnx_utils as nnx_utils
 import openpi.shared.normalize as _normalize
 import openpi.training.droid_rlds_dataset as droid_rlds_dataset
 import openpi.training.misc.polaris_config as polaris_config
@@ -969,6 +970,41 @@ _CONFIGS = [
     *roboarena_config.get_roboarena_configs(),
     *polaris_config.get_polaris_configs(),
 ]
+
+# Added by franka-vla-tabletop, 2026-11-29: matched state ablations.
+# Reuses upstream pi05 and its 16/32 rank attention + FFN LoRA variants.
+# Freeze ALL non-LoRA parameters, including image encoder and projections.
+for _tabletop_name, _tabletop_discrete_state in (
+    ("pi05_tabletop_lora", False),
+    ("pi05_tabletop_lora_d", True),
+):
+    _CONFIGS.append(
+        TrainConfig(
+            name=_tabletop_name,
+            project_name="franka-vla-tabletop",
+            model=pi0_config.Pi0Config(
+                pi05=True,
+                action_horizon=10,
+                discrete_state_input=_tabletop_discrete_state,
+                paligemma_variant="gemma_2b_lora",
+                action_expert_variant="gemma_300m_lora",
+            ),
+            data=LeRobotLiberoDataConfig(
+                repo_id="physical-intelligence/libero",
+                base_config=DataConfig(prompt_from_task=True),
+                extra_delta_transform=False,
+            ),
+            weight_loader=weight_loaders.CheckpointWeightLoader("gs://openpi-assets/checkpoints/pi05_base/params"),
+            freeze_filter=nnx.Not(nnx_utils.PathRegex(".*lora.*")),
+            batch_size=24,
+            num_train_steps=30_000,
+            save_interval=5_000,
+            keep_period=5_000,
+            ema_decay=None,
+            seed=42,
+            wandb_enabled=False,
+        )
+    )
 
 if len({config.name for config in _CONFIGS}) != len(_CONFIGS):
     raise ValueError("Config names must be unique.")

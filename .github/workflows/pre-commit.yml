@@ -8,6 +8,8 @@ on:
       - "*"
 jobs:
   pre-commit:
+    # Added 2026-11-29: retain upstream checks for upstream; derivative has tabletop-offline.yml.
+    if: github.repository == 'Physical-Intelligence/openpi'
     runs-on: ubuntu-latest
     env:
       GIT_LFS_SKIP_SMUDGE: true

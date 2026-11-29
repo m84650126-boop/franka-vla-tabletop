@@ -1,0 +1,23 @@
+{
+  "denominator": "all trials in each group; stage rates are unconditional",
+  "groups": [
+    {
+      "data_kind": "synthetic_fixture",
+      "suite": "fixture_suite",
+      "model": "fixture_policy",
+      "checkpoint": "not_trained",
+      "trials": 4,
+      "success_rate": 0.5,
+      "localization_success_rate": 1.0,
+      "grasp_success_rate": 0.75,
+      "placement_success_rate": 0.5,
+      "success_wilson_95": [
+        0.15003898915214947,
+        0.8499610108478506
+      ],
+      "mean_duration_all_s": 15.0,
+      "mean_duration_success_s": 12.0,
+      "mean_task_completion": 0.625
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+name: Tabletop offline checks
+on:
+  push:
+    paths: ['tabletop/**', 'tests_tabletop/**', 'data/synthetic_demo/**', '.github/workflows/tabletop-offline.yml']
+  pull_request:
+    paths: ['tabletop/**', 'tests_tabletop/**', 'data/synthetic_demo/**', '.github/workflows/tabletop-offline.yml']
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests_tabletop -v
+      - run: python -m tabletop validate data/synthetic_demo/episodes.jsonl
+      - run: python -m tabletop metrics data/synthetic_demo/trials.csv

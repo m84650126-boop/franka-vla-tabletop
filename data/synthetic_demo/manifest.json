@@ -1,0 +1,11 @@
+{
+  "schema_version": "tabletop-staging-v1",
+  "data_kind": "synthetic_fixture",
+  "fps": 10,
+  "state_convention": "eef_xyz_rotvec_finger_positions",
+  "action_convention": "delta_ee_controller_6d_gripper",
+  "units": "Fixture only: xyz meters, rotvec radians, fingers meters; action normalized controller deltas in [-1,1], gripper +1 close / -1 open. Real controller mapping must be calibrated separately.",
+  "description": "Two generated test episodes, not collected demonstrations and not research evidence.",
+  "license": "Apache-2.0",
+  "created": "2026-11-29"
+}
