@@ -2,8 +2,6 @@
 
 基于 [Physical Intelligence openpi](https://github.com/Physical-Intelligence/openpi) 的桌面操作实验工具项目。提供 π0.5 LoRA 无状态／离散状态配置、双视角数据校验、LeRobot 导出入口与分阶段评测汇总。
 
-**状态：离线工具已测试；新增训练配置、LeRobot 导出及真机接口尚未进行端到端验证。** 该仓库不包含课题组的原始 135 段示教、137 次实验日志或训练权重，也没有新的实测成功率。Franka 真机控制继续由用户的已有控制栈接入；这里的工具不会向机械臂发送命令。
-
 仓库网址：https://github.com/m84650126-boop/franka-vla-tabletop
 
 ## 来源与新增工作
